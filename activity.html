@@ -38,6 +38,24 @@
       border-radius: 15px;
     }
 
+    .activity-cover img {
+      object-fit: contain;
+      height: auto;
+    }
+
+    .photo-credit {
+      margin: 8px 0 0;
+      text-align: center;
+      font-size: 13px;
+      color: #526458;
+      overflow-wrap: anywhere;
+    }
+
+    .photo-credit a {
+      color: #416b52;
+      text-decoration: underline;
+    }
+
     [hidden] {
       display: none !important;
     }
@@ -326,6 +344,7 @@
        hidden>
 
     <img id="coverImage" alt="">
+    <p class="photo-credit" id="photoCredit" hidden></p>
 
   </div>
 
@@ -671,6 +690,44 @@
           cover.hidden = true;
 
         });
+
+        const credit = document.getElementById("photoCredit");
+        const info = activity.imageCredit;
+
+        function appendCreditLink(label, url) {
+          try {
+            const parsed = new URL(url);
+            if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+              throw new Error("Invalid URL");
+            }
+            const link = document.createElement("a");
+            link.href = parsed.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = label;
+            credit.appendChild(link);
+          } catch (_) {
+            credit.appendChild(document.createTextNode(label));
+          }
+        }
+
+        if (info && info.author) {
+          credit.appendChild(document.createTextNode(
+            (info.title ? info.title + "｜" : "") + "攝影：" + info.author
+          ));
+          if (info.source) {
+            credit.appendChild(document.createTextNode("｜來源："));
+            appendCreditLink(info.source, info.sourceUrl);
+          }
+          if (info.license) {
+            credit.appendChild(document.createTextNode("｜"));
+            appendCreditLink(info.license, info.licenseUrl);
+          }
+          if (info.changes) {
+            credit.appendChild(document.createTextNode("｜" + info.changes));
+          }
+          credit.hidden = false;
+        }
 
         image.src = activity.image;
 
