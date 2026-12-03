@@ -1,23 +1,4 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-
-  <title>活動詳細資訊｜看山小</title>
-
-  <style>
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, "Microsoft JhengHei", sans-serif;
-      background: #f4f6f2;
+d: #f4f6f2;
       color: #294b3a;
       line-height: 1.8;
     }
@@ -772,36 +753,39 @@
 
       });
 
-      /* 報名功能預留 */
+      /* 報名功能串接 */
 
       const registrationButton =
         document.getElementById("registrationButton");
 
+      const registrationNote =
+        document.getElementById("registrationNote");
+
+      registrationButton.disabled = true;
+
       if (status === "已額滿") {
-
-        registrationButton.textContent =
-          "活動已額滿";
-
+        registrationButton.textContent = "活動已額滿";
+        registrationNote.textContent = "目前無法接受新的報名申請。";
       } else if (status === "已結束") {
-
-        registrationButton.textContent =
-          "活動已結束";
-
+        registrationButton.textContent = "活動已結束";
+        registrationNote.textContent = "本活動已結束。";
       } else if (status === "已取消") {
-
-        registrationButton.textContent =
-          "活動已取消";
-
-      } else if (status === "報名中") {
-
-        registrationButton.textContent =
-          "線上報名系統建置中";
-
+        registrationButton.textContent = "活動已取消";
+        registrationNote.textContent = "本活動已取消。";
+      } else if (status === "已截止") {
+        registrationButton.textContent = "報名已截止";
+        registrationNote.textContent = "本活動已停止接受報名。";
+      } else if (status === "報名中" && isUpcoming && activity.id.startsWith("test-")) {
+        registrationButton.disabled = false;
+        registrationButton.textContent = "立即報名（測試）";
+        registrationNote.textContent = "目前僅供功能測試，請勿填寫真實個人資料。";
+        registrationButton.addEventListener("click", () => {
+          window.location.href = "registration.html?id=" +
+            encodeURIComponent(activity.id);
+        });
       } else {
-
-        registrationButton.textContent =
-          "尚未開放報名";
-
+        registrationButton.textContent = "尚未開放報名";
+        registrationNote.textContent = "報名資訊將於確認後公布。";
       }
 
       /* 顯示活動詳細頁面 */
