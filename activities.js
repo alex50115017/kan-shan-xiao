@@ -212,7 +212,19 @@
 
       registrationDeadline: "2027-02-28",
 
-      image: "",
+     
+      image: "pingfeng-20270515.jpg",
+
+      imageCredit: {
+        title: "合歡山 陳錦偉 13.jpg",
+        author: "陳錦偉",
+        source: "Wikimedia Commons",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:合歡山_陳錦偉_13.jpg",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        changes: "僅調整網頁顯示尺寸"
+      },
+
 
       introduction: `屏風山，海拔3,250公尺，為台灣百岳之一。沿途穿梭於原始森林、溪谷與陡峭山徑，充滿山林的原始氣息，也考驗著登山者的體能與耐力。
 
