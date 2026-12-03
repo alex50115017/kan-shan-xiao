@@ -1,92 +1,4 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
 
-<meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
-
-<title>登山活動報名｜看山小</title>
-
-<style>
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #f4f6f2;
-  color: #294b3a;
-  font-family: Arial, "Microsoft JhengHei", sans-serif;
-  line-height: 1.8;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-.registration-hero {
-  background: #416b52;
-  color: white;
-  padding: 45px 20px;
-  text-align: center;
-}
-
-.registration-hero h1 {
-  margin: 0;
-  font-size: 32px;
-}
-
-.registration-hero p {
-  margin: 5px 0 0;
-  font-size: 13px;
-  letter-spacing: 3px;
-}
-
-.registration-main {
-  max-width: 850px;
-  margin: 35px auto;
-  padding: 0 20px;
-}
-
-.activity-summary {
-  background: #e8eee7;
-  border-left: 5px solid #416b52;
-  border-radius: 10px;
-  padding: 25px;
-  margin-bottom: 25px;
-}
-
-.activity-summary h2 {
-  margin: 5px 0 12px;
-  font-size: 25px;
-}
-
-.activity-summary p {
-  margin: 5px 0;
-}
-
-.activity-label {
-  font-size: 13px;
-  color: #416b52;
-  font-weight: bold;
-}
-
-.activity-status {
-  display: inline-block;
-  background: #d8ead9;
-  color: #28633b;
-  border-radius: 5px;
-  padding: 3px 12px;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.registration-card {
-  background: white;
-  border-radius: 12px;
-  padding: 35px;
   box-shadow: 0 4px 15px rgba(0,0,0,.06);
 }
 
@@ -181,6 +93,7 @@ body {
 }
 
 .information-details p {
+  white-space: pre-line;
   font-size: 14px;
   margin: 12px 0 5px;
 }
@@ -363,7 +276,7 @@ body {
       </p>
 
       <span class="activity-status">
-        報名中
+        籌備中・表單預覽
       </span>
 
     </section>
@@ -372,23 +285,21 @@ body {
 
     <div class="test-notice">
 
-      <strong>網站功能測試中</strong>
+      <strong>正式表單預覽（不傳送資料）</strong>
 
       <br>
 
       目前尚未正式開放活動報名。
       請勿填寫真實個人資料，
-      僅供網站管理員使用虛構資料
-      及本人控制的測試信箱進行測試。
+      請僅使用虛構資料檢查欄位。此頁不會送出任何報名資料。
 
     </div>
 
     <!-- 報名表單 -->
 
-    <form id="registrationForm"
+    <div id="registrationForm"
           class="registration-card"
-          method="POST"
-          action="https://script.google.com/macros/s/AKfycbyZJUzU4-yRswoTPTePEb-7-4QTDaSTHXFKrkeLtxRPxDv5wWCWYFr3blqIeNd3Hrie/exec">
+          data-endpoint="https://script.google.com/macros/s/AKfycbyZJUzU4-yRswoTPTePEb-7-4QTDaSTHXFKrkeLtxRPxDv5wWCWYFr3blqIeNd3Hrie/exec">
 
       <!-- 自動帶入活動 ID -->
 
@@ -554,6 +465,15 @@ body {
 
         </div>
 
+<div class="form-group"><label for="age20">是否年滿20歲 <span class="required">*</span></label><select id="age20" name="age20" required><option value="">請選擇</option><option value="yes">是</option><option value="no">否</option></select></div>
+<div class="form-group"><label for="peakCount">已完成百岳數量 <span class="required">*</span></label><input type="number" id="peakCount" name="peakCount" min="0" max="100" step="1" required><p class="field-hint" id="peakHint"></p></div>
+<div class="form-group"><label for="recentHike">最近三個月登山紀錄 <span class="required">*</span></label><textarea id="recentHike" name="recentHike" maxlength="2000" required placeholder="日期、路線、爬升及耗時；若無請填無"></textarea></div>
+<div class="form-group"><label for="ascent1500">曾完成單日累積爬升1,500公尺以上 <span class="required">*</span></label><select id="ascent1500" name="ascent1500" required><option value="">請選擇</option><option value="yes">是</option><option value="no">否</option></select></div>
+<div class="form-group"><label for="duration10">曾完成單日10小時以上登山 <span class="required">*</span></label><select id="duration10" name="duration10" required><option value="">請選擇</option><option value="yes">是</option><option value="no">否</option></select></div>
+<div id="overnightGroup"><div class="form-group"><label for="overnightLoad">具備過夜裝備負重經驗 <span class="required">*</span></label><select id="overnightLoad" name="overnightLoad" required><option value="">請選擇</option><option value="yes">是</option><option value="no">否</option></select></div>
+</div><div id="campGroup" hidden><div class="form-group"><label for="campExperience">具備兩天一夜以上重裝野營經驗 <span class="required">*</span></label><select id="campExperience" name="campExperience" required><option value="">請選擇</option><option value="yes">是</option><option value="no">否</option></select></div>
+<div class="form-group"><label for="campSkills">具備獨立搭帳、炊煮及淨水能力 <span class="required">*</span></label><select id="campSkills" name="campSkills" required><option value="">請選擇</option><option value="yes">是</option><option value="no">否</option></select></div>
+</div>
         <div class="form-group">
 
           <label for="notes">
@@ -592,36 +512,15 @@ body {
 
           </details>
 
-          <details class="information-details">
-
-            <summary>登山風險說明</summary>
-
-            <p>
-              登山活動可能面臨天候變化、
-              地形落差、迷途、跌倒、
-              高山反應及其他自然環境風險。
-              參加者應評估自身體能與經驗，
-              並準備適當裝備。
-            </p>
-
-          </details>
-
-          <details class="information-details">
-
-            <summary>個人資料使用說明（測試版）</summary>
-
-            <p>
-              本表單目前僅供網站功能測試。
-              測試資料將儲存於受限制存取的
-              Google 試算表，供管理員確認
-              報名、審核及電子郵件通知功能。
-              正式個資告知事項與資料保存期限
-              將於正式開放報名前另行公布。
-              請勿提交真實個人資料。
-            </p>
-
-          </details>
-
+          <details class="information-details"><summary>裝備要求</summary><p id="activityEquipment"></p></details>
+          <details class="information-details"><summary>登山風險及保險說明</summary><p id="activityNotes"></p></details>
+          <details class="information-details"><summary>費用及取消退款規定</summary><p id="activityCancellation"></p></details>
+          <details class="information-details"><summary>個人資料使用說明（草案）</summary><p>蒐集者：看山小活動管理者。聯絡方式：<a href="contact.html">聯絡我們</a>。
+目的：活動資格審核、聯絡、行政及必要緊急救援。
+資料類別：本表單所列聯絡資料、登山經驗及同意紀錄。錄取後另行蒐集必要緊急聯絡及投保證明。
+預計以限制存取的 Google 試算表及電子郵件處理，限必要管理人員及救援所需對象使用，不作行銷。錄取者預計於活動結束後6個月刪除，未錄取者於招募結束後30日刪除，依法或爭議處理必要者除外。
+可透過聯絡我們申請查詢、閱覽、複製、更正、停止蒐集處理利用或刪除。未提供必要資料可能無法完成審核；選填肖像授權不影響錄取。
+本告知仍為草案，正式開放前須確認資料處理地區、接收者、保存及刪除流程。本預覽不傳送資料。</p></details>
           <label class="consent-item">
 
             <input type="checkbox"
@@ -630,7 +529,7 @@ body {
                    required>
 
             <span>
-              我已閱讀並同意活動參加條件。
+              我已閱讀活動行程、參加資格及裝備要求，並確認具備相應能力。
               <span class="required">*</span>
             </span>
 
@@ -644,7 +543,7 @@ body {
                    required>
 
             <span>
-              我了解登山活動具有一定風險。
+              我已閱讀登山風險告知，並願意配合團隊安全決策。
               <span class="required">*</span>
             </span>
 
@@ -664,26 +563,29 @@ body {
 
           </label>
 
+<label class="consent-item"><input type="checkbox" name="agreePayment" value="yes" required><span>我已閱讀並同意費用分攤、付款及取消退款規定。<span class="required">*</span></span></label>
+<label class="consent-item"><input type="checkbox" name="agreeInsurance" value="yes" required><span>我了解錄取後須自行投保，並於出發前提供投保證明。<span class="required">*</span></span></label>
+<label class="consent-item"><input type="checkbox" name="agreeReview" value="yes" required><span>我了解送出報名申請不代表正式錄取，須等待人工審核。<span class="required">*</span></span></label>
+<label class="consent-item"><input type="checkbox" name="agreePortrait" value="yes"><span>我同意活動照片及影像用於看山小網站與社群紀錄。（選填，不影響錄取資格）</span></label>
         </div>
 
       </section>
 
       <!-- 送出按鈕 -->
 
-      <button type="submit"
+      <button type="button"
               id="submitButton"
               class="submit-button">
 
-        送出測試報名申請
+        檢查預覽表單（不送出）
 
       </button>
 
-      <p class="submit-note">
-        送出申請不代表正式錄取，
-        請等待管理員審核。
+      <p id="previewResult" role="status" class="submit-note">
+        本頁僅供預覽，不接受報名。
       </p>
 
-    </form>
+    </div>
 
     <!-- 返回活動詳細頁 -->
 
@@ -800,28 +702,9 @@ body {
 
   }
 
-  /* 確認是否開放報名 */
-
-  if (activity.status !== "報名中") {
-
-    showError(
-      "此活動目前未開放報名。"
-    );
-
+  if (params.get("preview") !== "1" || !["pingfeng-20270515", "baigu-20270430"].includes(activityId) || activity.status !== "籌備中") {
+    showError("此活動目前未開放報名。");
     return;
-
-  }
-
-  /* 測試階段僅允許測試活動 */
-
-  if (!activityId.startsWith("test-")) {
-
-    showError(
-      "報名系統尚未正式開放。"
-    );
-
-    return;
-
   }
 
   /* 自動帶入活動資訊 */
@@ -881,57 +764,22 @@ body {
     "activity.html?id=" +
     encodeURIComponent(activity.id);
 
-  /* 防止連續提交 */
-
-  const form =
-    document.getElementById(
-      "registrationForm"
-    );
-
-  const submitButton =
-    document.getElementById(
-      "submitButton"
-    );
-
-  let submitting = false;
-
-  form.addEventListener(
-    "submit",
-    function (event) {
-
-      if (submitting) {
-
-        event.preventDefault();
-
-        return;
-
-      }
-
-      submitting = true;
-
-      submitButton.disabled = true;
-
-      submitButton.textContent =
-        "報名資料傳送中，請稍候……";
-
+  const baigu = activityId === "baigu-20270430";
+  const camp = document.getElementById("campGroup");
+  camp.hidden = !baigu;
+  camp.querySelectorAll("select").forEach(el => { el.disabled = !baigu; el.required = baigu; });
+  document.getElementById("peakHint").textContent = "本活動最低要求：" + (baigu ? 10 : 3) + "座百岳。";
+  ["Equipment", "Notes", "Cancellation"].forEach(key => {
+    document.getElementById("activity" + key).textContent = activity[key.toLowerCase()] || "尚未公布";
+  });
+  document.getElementById("submitButton").addEventListener("click", () => {
+    const fields = document.querySelectorAll("#registrationForm input, #registrationForm select, #registrationForm textarea");
+    for (const field of fields) {
+      if (!field.disabled && !field.reportValidity()) return;
     }
-  );
-
-  /* 從瀏覽器返回時恢復按鈕 */
-
-  window.addEventListener(
-    "pageshow",
-    function () {
-
-      submitting = false;
-
-      submitButton.disabled = false;
-
-      submitButton.textContent =
-        "送出測試報名申請";
-
-    }
-  );
+    const eligible = document.getElementById("age20").value === "yes" && Number(document.getElementById("peakCount").value) >= (baigu ? 10 : 3) && ["ascent1500", "duration10", "overnightLoad", ...(baigu ? ["campExperience", "campSkills"] : [])].every(id => document.getElementById(id).value === "yes");
+    document.getElementById("previewResult").textContent = eligible ? "欄位檢查完成，仍須人工審核；未傳送資料。" : "欄位檢查完成，但部分資格未達要求；未傳送資料。";
+  });
 
   document.getElementById(
     "registrationContent"
