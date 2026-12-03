@@ -591,24 +591,37 @@ body {
         <div class="consent-box">
 
           <details class="information-details">
-
-            <summary>活動參加條件</summary>
-
-            <p id="activityRequirements">
-              尚未公布正式活動條件。
-            </p>
-
+            <summary>活動參加資格及裝備要求</summary>
+            <p id="activityRequirements"></p>
+            <p id="activityEquipment"></p>
           </details>
-
-          <details class="information-details"><summary>裝備要求</summary><p id="activityEquipment"></p></details>
-          <details class="information-details"><summary>登山風險及保險說明</summary><p id="activityNotes"></p></details>
-          <details class="information-details"><summary>費用及取消退款規定</summary><p id="activityCancellation"></p></details>
-          <details class="information-details"><summary>個人資料使用說明（草案）</summary><p>蒐集者：看山小活動管理者。聯絡方式：<a href="contact.html">聯絡我們</a>。
-目的：活動資格審核、聯絡、行政及必要緊急救援。
-資料類別：本表單所列聯絡資料、登山經驗及同意紀錄。錄取後另行蒐集必要緊急聯絡及投保證明。
-預計以限制存取的 Google 試算表及電子郵件處理，限必要管理人員及救援所需對象使用，不作行銷。錄取者預計於活動結束後6個月刪除，未錄取者於招募結束後30日刪除，依法或爭議處理必要者除外。
-可透過聯絡我們申請查詢、閱覽、複製、更正、停止蒐集處理利用或刪除。未提供必要資料可能無法完成審核；選填肖像授權不影響錄取。
-本告知仍為草案，正式開放前須確認資料處理地區、接收者、保存及刪除流程。本預覽不傳送資料。</p></details>
+          <details class="information-details">
+            <summary>登山風險告知</summary>
+            <p id="activityNotes"></p>
+          </details>
+          <details class="information-details">
+            <summary>費用分攤及取消規定</summary>
+            <p id="activityCancellation"></p>
+          </details>
+          <details class="information-details">
+            <summary>個人登山保險</summary>
+            <p>參加者須自行投保涵蓋集合至活動結束的登山保險。預定最低保障：意外身故及失能100萬元、意外傷害醫療20萬元、緊急搜救費用50萬元。出發前7天提供投保證明；未提供有效證明者不得參加。正式保險要求及適用範圍尚待確認。</p>
+          </details>
+          <details class="information-details">
+            <summary>個人資料蒐集及使用說明（草案）</summary>
+            <p>1. 蒐集單位：看山小登山自主團活動管理人員。</p>
+            <p>2. 蒐集目的：活動報名、資格審核、活動聯繫、費用管理、行程安排及緊急安全聯繫。</p>
+            <p>3. 蒐集資料：姓名、聯絡電話、電子郵件、LINE ID、年齡資格、登山經驗、登山紀錄及報名同意紀錄。緊急聯絡人及投保證明於錄取後另行蒐集。</p>
+            <p>4. 保存期限：錄取者於活動結束後6個月、未錄取者於招募作業結束後30天刪除；涉及法律義務或爭議處理者，得依必要期間保存。</p>
+            <p>5. 使用方式及範圍：透過 Google Apps Script、限制存取的 Google 試算表及電子郵件等服務處理及保存，僅供活動管理及必要安全聯繫，不作無關商業行銷。資料可能於台灣及服務提供者所在其他地區處理；必要時得於活動安排、緊急救援或依法配合主管機關的合理範圍內提供相關資料。</p>
+            <p>6. 個人資料權利：得依法申請查詢、閱覽、製給複製本、補充、更正、停止蒐集、處理或利用，以及刪除。聯絡信箱：<a href="mailto:alex50115017@gmail.com">alex50115017@gmail.com</a>。</p>
+            <p>7. 未提供資料之影響：未提供必要資料可能無法完成資格審核及報名程序；選填資料未提供不因此影響錄取資格。</p>
+            <p>本告知為草案，正式上線前須確認管理者身分、資料接收者及實際保存與刪除流程。本預覽不傳送資料。</p>
+          </details>
+          <details class="information-details">
+            <summary>報名及錄取流程</summary>
+            <p>送出申請 → 人工資格審核 → 錄取通知 → 訂金繳交 → 行前準備 → 正式出團。送出申請不代表錄取；錄取後3天內繳交30%訂金，出發前7天繳清尾款。正式費用及退款計算基準將於開放報名前公布。</p>
+          </details>
           <label class="consent-item">
 
             <input type="checkbox"
@@ -654,7 +667,8 @@ body {
 <label class="consent-item"><input type="checkbox" name="agreePayment" value="yes" required><span>我已閱讀並同意費用分攤、付款及取消退款規定。<span class="required">*</span></span></label>
 <label class="consent-item"><input type="checkbox" name="agreeInsurance" value="yes" required><span>我了解錄取後須自行投保，並於出發前提供投保證明。<span class="required">*</span></span></label>
 <label class="consent-item"><input type="checkbox" name="agreeReview" value="yes" required><span>我了解送出報名申請不代表正式錄取，須等待人工審核。<span class="required">*</span></span></label>
-<label class="consent-item"><input type="checkbox" name="agreePortrait" value="yes"><span>我同意活動照片及影像用於看山小網站與社群紀錄。（選填，不影響錄取資格）</span></label>
+<label class="consent-item"><input type="checkbox" name="agreePortrait" value="yes"><span>我同意看山小於活動紀錄、官方網站及社群平台使用包含本人肖像的活動照片及影像。（選填，不影響錄取資格）</span></label>
+          <p class="field-hint">不同意不影響報名及錄取資格。可聯繫管理人員撤回後續使用授權。</p>
         </div>
 
       </section>
@@ -858,7 +872,7 @@ body {
   camp.querySelectorAll("select").forEach(el => { el.disabled = !baigu; el.required = baigu; });
   document.getElementById("peakHint").textContent = "本活動最低要求：" + (baigu ? 10 : 3) + "座百岳。";
   ["Equipment", "Notes", "Cancellation"].forEach(key => {
-    document.getElementById("activity" + key).textContent = activity[key.toLowerCase()] || "尚未公布";
+    document.getElementById("activity" + key).textContent = (key === "Notes" ? String(activity.notes || "尚未公布").replace(/【個人登山保險】[\s\S]*?(?=【環境保護】|$)/, "").trim() : activity[key.toLowerCase()] || "尚未公布");
   });
   document.getElementById("submitButton").addEventListener("click", () => {
     const fields = document.querySelectorAll("#registrationForm input, #registrationForm select, #registrationForm textarea");
