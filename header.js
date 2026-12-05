@@ -290,22 +290,18 @@
 
         <a href="gear.html">登山裝備</a>
 
-        <details>
-          <summary>山林知識</summary>
+      <details>
+  <summary>山林知識</summary>
 
-          <div class="dropdown-menu ecology-menu">
+  <div class="dropdown-menu">
+    <a href="lnt.html">無痕山林</a>
 
-            <a href="lnt.html">無痕山林七大原則</a>
-
-            <details class="ecology-group">
-              <summary>山林生態</summary>
-
-              ${createEcologyLinks()}
-
-            </details>
-
-          </div>
-        </details>
+    <span class="ecology-pending" aria-disabled="true">
+      <span>山林生態</span>
+      <small>籌備中</small>
+    </span>
+  </div>
+</details>
 
         <a href="contact.html">聯絡我們</a>
       </nav>
