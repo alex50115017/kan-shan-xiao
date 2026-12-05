@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>山林生態｜看山小</title>
+<style>
+body{margin:0;background:#f4f6f2;color:#294b3a;font-family:Arial,"Microsoft JhengHei",sans-serif;line-height:1.8}
+.ecology-hero{text-align:center;padding:48px 20px 32px}
+.ecology-hero h1{font-size:36px;margin:0 0 6px}
+.ecology-hero .english{letter-spacing:3px;color:#416b52;font-size:14px;margin:0}
+.ecology-hero p{margin:12px 0 0}
+.ecology-main{max-width:1100px;margin:auto;padding:0 24px 48px;box-sizing:border-box}
+.ecology-section{margin:0 0 36px}
+.ecology-section h2{font-size:24px;border-bottom:1px solid #c7d4c9;padding-bottom:10px;margin:0 0 20px}
+.ecology-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ecology-card{display:block;background:white;border-radius:12px;overflow:hidden;box-shadow:0 3px 12px #294b3a12;color:inherit;text-decoration:none}
+a.ecology-card:hover{box-shadow:0 5px 18px #294b3a26}
+a.ecology-card:focus-visible{outline:3px solid #416b52;outline-offset:3px}
+.ecology-photo{aspect-ratio:4/3;background:#e1e8df;display:flex;align-items:center;justify-content:center;color:#607563;font-size:14px;overflow:hidden}
+.ecology-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ecology-card-body{padding:18px}
+.ecology-card-body h3{margin:0 0 8px;font-size:21px}
+.ecology-status{font-size:14px;color:#647568}
+.ecology-credit{font-size:12px;color:#647568;margin:8px 0 0}
+.ecology-note{border-top:1px solid #c7d4c9;padding:24px 0;text-align:center}
+.ecology-note h2{font-size:20px;margin:0 0 8px}
+.ecology-note p{margin:0}
+.ecology-footer{background:#294b3a;color:white;text-align:center;padding:24px 15px;font-size:14px}
+@media(max-width:900px){.ecology-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ecology-grid{grid-template-columns:1fr;gap:18px}.ecology-main{padding:0 18px 32px}.ecology-hero{padding:32px 18px 24px}.ecology-hero h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<script src="header.js"></script>
+<section class="ecology-hero">
+<p class="english">TAIWAN WILDLIFE</p>
+<h1>山林生態</h1>
+<p>走進山林，認識與我們共享山林的生命。</p>
+</section>
+<main class="ecology-main">
+<section class="ecology-section"><h2>哺乳類</h2><div class="ecology-grid" id="mammals"></div></section>
+<section class="ecology-section"><h2>鳥類</h2><div class="ecology-grid" id="birds"></div></section>
+<section class="ecology-note"><h2>尊重山林，保持適當距離</h2><p>不餵食、不追逐、不干擾，讓野生動物保有自然的生活空間。</p></section>
+</main>
+<footer class="ecology-footer">© 2026 看山小登山團隊</footer>
+<script>
+const animals = [
+ {name:"台灣水鹿",group:"mammals",url:"sambar.html",image:"",credit:"",ready:false},
+ {name:"台灣山羌",group:"mammals",url:"muntjac.html",image:"",credit:"",ready:false},
+ {name:"台灣黑熊",group:"mammals",url:"blackbear.html",image:"",credit:"",ready:false},
+ {name:"台灣獼猴",group:"mammals",url:"macaque.html",image:"",credit:"",ready:false},
+ {name:"台灣長鬃山羊",group:"mammals",url:"serow.html",image:"",credit:"",ready:false},
+ {name:"黃喉貂",group:"mammals",url:"marten.html",image:"",credit:"",ready:false},
+ {name:"台灣野山豬",group:"mammals",url:"wildboar.html",image:"",credit:"",ready:false},
+ {name:"帝雉",group:"birds",url:"mikado.html",image:"",credit:"",ready:false},
+ {name:"藍腹鷴",group:"birds",url:"swinhoe.html",image:"",credit:"",ready:false}
+];
+animals.forEach(animal=>{
+ const card=document.createElement(animal.ready?"a":"article");
+ card.className="ecology-card";
+ if(animal.ready) card.href=animal.url;
+ const photo=document.createElement("div");
+ photo.className="ecology-photo";
+ photo.textContent="照片籌備中";
+ if(animal.image){
+  const img=document.createElement("img");
+  img.alt=animal.name;
+  img.loading="lazy";
+  img.addEventListener("error",()=>{photo.textContent="照片籌備中";});
+  photo.replaceChildren(img);
+  img.src=animal.image;
+ }
+ const body=document.createElement("div");
+ body.className="ecology-card-body";
+ const title=document.createElement("h3");
+ title.textContent=animal.name;
+ const status=document.createElement("span");
+ status.className="ecology-status";
+ status.textContent=animal.ready?"認識"+animal.name+" →":"籌備中";
+ body.append(title,status);
+ if(animal.image && animal.credit){
+  const credit=document.createElement("p");
+  credit.className="ecology-credit";
+  credit.textContent=animal.credit;
+  body.append(credit);
+ }
+ card.append(photo,body);
+ document.getElementById(animal.group).append(card);
+});
+</script>
+</body>
+</html>
