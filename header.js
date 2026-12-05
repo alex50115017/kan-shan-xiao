@@ -296,10 +296,7 @@
   <div class="dropdown-menu">
     <a href="lnt.html">無痕山林</a>
 
-    <span class="ecology-pending" aria-disabled="true">
-      <span>山林生態</span>
-      <small>籌備中</small>
-    </span>
+   <a href="ecology.html">山林生態</a>
   </div>
 </details>
 
