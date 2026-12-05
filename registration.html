@@ -363,7 +363,7 @@ body {
         <span id="activityDifficulty"></span>
       </p>
 
-      <span class="activity-status">
+      <span id="activityStatus" class="activity-status">
         籌備中・表單預覽
       </span>
 
@@ -371,7 +371,7 @@ body {
 
     <!-- 測試階段提示 -->
 
-    <div class="test-notice">
+    <div id="registrationNotice" class="test-notice">
 
       <strong>正式表單預覽（不傳送資料）</strong>
 
@@ -804,9 +804,26 @@ body {
 
   }
 
-  if (params.get("preview") !== "1" || !["pingfeng-20270515", "baigu-20270430"].includes(activityId) || activity.status !== "籌備中") {
+  const preview = params.get("preview") === "1";
+  const FORMAL_FRONTEND_ENABLED = false;
+  const CONSENT_VERSION = "KSX-DRAFT-20261205";
+  if (!["pingfeng-20270515", "baigu-20270430"].includes(activityId) ||
+      (preview ? activity.status !== "籌備中" :
+        (!FORMAL_FRONTEND_ENABLED || activity.status !== "報名中"))) {
     showError("此活動目前未開放報名。");
     return;
+  }
+
+  if (!preview) {
+    const deadline = Date.parse(String(activity.registrationDeadline || "") + "T23:59:59+08:00");
+    if (!Number.isFinite(deadline) || Date.now() > deadline) {
+      showError("此活動報名已截止或截止時間尚未設定。");
+      return;
+    }
+    document.getElementById("activityStatus").textContent = "報名中";
+    document.getElementById("registrationNotice").textContent = "送出申請不代表錄取，請等待人工審核及通知。";
+    document.getElementById("submitButton").textContent = "送出報名申請";
+    document.getElementById("previewResult").textContent = "請確認資料及同意事項後送出。";
   }
 
   /* 自動帶入活動資訊 */
@@ -880,9 +897,46 @@ body {
       if (!field.disabled && !field.reportValidity()) return;
     }
     const eligible = document.getElementById("age20").value === "yes" && Number(document.getElementById("peakCount").value) >= (baigu ? 10 : 3) && ["ascent1500", "duration10", "overnightLoad", ...(baigu ? ["campExperience", "campSkills"] : [])].every(id => document.getElementById(id).value === "yes");
-    document.getElementById("previewResult").textContent = eligible ? "欄位檢查完成，仍須人工審核；未傳送資料。" : "欄位檢查完成，但部分資格未達要求；未傳送資料。";
+    const result = document.getElementById("previewResult");
+    if (preview) {
+      result.textContent = eligible ? "欄位檢查完成，仍須人工審核；未傳送資料。" : "欄位檢查完成，但部分資格未達要求；未傳送資料。";
+      return;
+    }
+    if (!eligible || !document.getElementById("recentHike").value.trim() || document.getElementById("recentHike").value.trim() === "無") {
+      result.textContent = "部分資格未達要求，無法送出。";
+      return;
+    }
+    const button = document.getElementById("submitButton");
+    if (button.disabled) return;
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = document.getElementById("registrationForm").dataset.endpoint;
+    form.hidden = true;
+    function addField(name, value) {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = name;
+      input.value = value;
+      form.appendChild(input);
+    }
+    for (const field of fields) {
+      if (field.disabled || !field.name || ((field.type === "checkbox" || field.type === "radio") && !field.checked)) continue;
+      addField(field.name, field.value);
+    }
+    addField("consentVersion", CONSENT_VERSION);
+    button.disabled = true;
+    result.textContent = "正在送出報名申請，請勿重複操作。";
+    document.body.appendChild(form);
+    try { form.submit(); } catch (error) {
+      form.remove();
+      button.disabled = false;
+      result.textContent = "無法送出，請稍後再試。";
+    }
   });
 
+  window.addEventListener("pageshow", () => {
+    document.getElementById("submitButton").disabled = false;
+  });
   document.getElementById(
     "registrationContent"
   ).hidden = false;
