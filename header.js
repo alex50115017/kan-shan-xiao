@@ -1,3 +1,4 @@
+
 (() => {
   const style = document.createElement("style");
 
@@ -150,6 +151,36 @@
       border-radius: 6px;
     }
 
+    /* 山林生態選單 */
+
+    #site-header .ecology-menu {
+      min-width: 240px;
+      max-height: 55vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    #site-header .ecology-group {
+      margin-top: 10px;
+      margin-bottom: 0;
+    }
+
+    #site-header .ecology-pending {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 12px;
+      color: #d4ded5;
+      font-size: 15px;
+    }
+
+    #site-header .ecology-pending small {
+      font-size: 11px;
+      color: #c1d0c3;
+      white-space: nowrap;
+    }
+
     @media (max-width: 768px) {
       #site-header .main-nav {
         gap: 10px 18px;
@@ -163,8 +194,49 @@
       #site-header .dropdown-menu {
         min-width: 190px;
       }
+
+      #site-header .ecology-menu {
+        min-width: 220px;
+        max-height: 45vh;
+      }
+
+      #site-header .ecology-pending {
+        font-size: 14px;
+      }
     }
   `;
+
+  /* 山林生態頁面管理 */
+
+  const ecologyPages = [
+    { name: "山林生態總覽", url: "ecology.html", ready: false },
+    { name: "台灣水鹿", url: "sambar.html", ready: false },
+    { name: "台灣山羌", url: "muntjac.html", ready: false },
+    { name: "台灣黑熊", url: "blackbear.html", ready: false },
+    { name: "台灣獼猴", url: "macaque.html", ready: false },
+    { name: "台灣長鬃山羊", url: "serow.html", ready: false },
+    { name: "黃喉貂", url: "marten.html", ready: false },
+    { name: "台灣野山豬", url: "wildboar.html", ready: false },
+    { name: "帝雉", url: "mikado.html", ready: false },
+    { name: "藍腹鷴", url: "swinhoe.html", ready: false }
+  ];
+
+  function createEcologyLinks() {
+    return ecologyPages.map(page => {
+      if (page.ready) {
+        return `
+          <a href="${page.url}">${page.name}</a>
+        `;
+      }
+
+      return `
+        <span class="ecology-pending" aria-disabled="true">
+          <span>${page.name}</span>
+          <small>籌備中</small>
+        </span>
+      `;
+    }).join("");
+  }
 
   function loadHeader() {
     const container = document.getElementById("site-header");
@@ -221,8 +293,17 @@
         <details>
           <summary>山林知識</summary>
 
-          <div class="dropdown-menu">
+          <div class="dropdown-menu ecology-menu">
+
             <a href="lnt.html">無痕山林七大原則</a>
+
+            <details class="ecology-group">
+              <summary>山林生態</summary>
+
+              ${createEcologyLinks()}
+
+            </details>
+
           </div>
         </details>
 
