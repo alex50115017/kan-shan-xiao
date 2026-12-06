@@ -29,10 +29,14 @@
     speciesContent.hidden = true;
 
   }
-
+  try {
   // 確認資料庫
 
-  if (!system) {
+ if (
+  !system ||
+  typeof system.getSpeciesById !== "function" ||
+  typeof system.getCategories !== "function"
+) {
 
     showMessage(
       "生態資料暫時無法載入",
@@ -330,6 +334,37 @@
   );
 
   // ==========================================
+  // 單一展開控制
+  // ==========================================
+
+  const collapsibleSections =
+    sections.querySelectorAll(".species-section");
+
+  collapsibleSections.forEach(current => {
+
+    current.addEventListener("toggle", function () {
+
+      if (!current.open) {
+        return;
+      }
+
+      collapsibleSections.forEach(other => {
+
+        if (other !== current && other.open) {
+
+          other.open = false;
+
+        }
+
+      });
+
+    });
+
+  });
+
+  // ==========================================
+
+  // ==========================================
   // 安全提醒
   // ==========================================
 
@@ -364,7 +399,23 @@
   // 顯示正式物種內容
   // ==========================================
 
+  
   messageArea.hidden = true;
   speciesContent.hidden = false;
 
+  } catch (error) {
+
+    console.error(
+      "生態詳細頁面載入失敗",
+      error
+    );
+
+    showMessage(
+      "生態資料暫時無法顯示",
+      "請重新整理頁面，或返回山林生態總覽。"
+    );
+
+  }
+
 })();
+
