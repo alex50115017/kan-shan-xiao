@@ -142,7 +142,8 @@ body{
 
 .ecology-filter:focus-visible,
 .ecology-clear:focus-visible,
-.ecology-reset:focus-visible{
+.ecology-reset:focus-visible,
+.ecology-page-button:focus-visible{
  outline:3px solid #416b52;
  outline-offset:3px;
 }
@@ -152,6 +153,7 @@ body{
  color:#647568;
  font-size:14px;
  margin:0 0 28px;
+ scroll-margin-top:24px;
 }
 
 /* 生態卡片 */
@@ -266,6 +268,67 @@ a.ecology-card:focus-visible{
  background:#416b52;
 }
 
+/* 分頁功能 */
+
+.ecology-pagination{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ align-items:center;
+ gap:8px;
+ margin:12px 0 16px;
+}
+
+.ecology-pagination[hidden],
+.ecology-page-info[hidden]{
+ display:none;
+}
+
+.ecology-page-button{
+ min-width:42px;
+ min-height:42px;
+ padding:8px 14px;
+ box-sizing:border-box;
+ border:1px solid #c7d4c9;
+ background:white;
+ color:#294b3a;
+ border-radius:8px;
+ font-family:inherit;
+ font-size:14px;
+ line-height:1.5;
+ transition:background .2s,color .2s;
+}
+
+.ecology-page-button:hover:not(:disabled){
+ background:#e1e8df;
+}
+
+.ecology-page-button.active{
+ background:#294b3a;
+ border-color:#294b3a;
+ color:white;
+}
+
+.ecology-page-button.active:hover{
+ background:#294b3a;
+}
+
+.ecology-page-button:disabled{
+ opacity:.45;
+}
+
+.ecology-page-ellipsis{
+ padding:0 5px;
+ color:#647568;
+}
+
+.ecology-page-info{
+ text-align:center;
+ font-size:14px;
+ color:#647568;
+ margin:0 0 36px;
+}
+
 /* 生態安全提醒 */
 
 .ecology-note{
@@ -332,6 +395,17 @@ a.ecology-card:focus-visible{
  .ecology-search{
   padding:8px 12px;
   gap:8px;
+ }
+
+ .ecology-pagination{
+  gap:6px;
+ }
+
+ .ecology-page-button{
+  min-width:38px;
+  min-height:40px;
+  padding:8px 10px;
+  font-size:13px;
  }
 
 }
@@ -406,13 +480,31 @@ a.ecology-card:focus-visible{
  <p
   class="ecology-count"
   id="ecologyCount"
-  aria-live="polite">
+  aria-live="polite"
+  tabindex="-1">
   生態資料載入中...
  </p>
 
  <!-- 自動產生生態分類及卡片 -->
 
  <div id="ecologyContent"></div>
+
+ <!-- 分頁按鈕 -->
+
+ <nav
+  class="ecology-pagination"
+  id="ecologyPagination"
+  aria-label="生態資料分頁"
+  hidden>
+ </nav>
+
+ <!-- 頁數資訊 -->
+
+ <p
+  class="ecology-page-info"
+  id="ecologyPageInfo"
+  hidden>
+ </p>
 
  <!-- 生態安全提醒 -->
 
@@ -454,6 +546,10 @@ a.ecology-card:focus-visible{
 
  const system = window.KanShanXiaoEcology;
 
+ // 每頁顯示數量
+
+ const PAGE_SIZE = 12;
+
  const filters =
   document.getElementById("ecologyFilters");
 
@@ -468,6 +564,12 @@ a.ecology-card:focus-visible{
 
  const clearButton =
   document.getElementById("ecologyClear");
+
+ const pagination =
+  document.getElementById("ecologyPagination");
+
+ const pageInfo =
+  document.getElementById("ecologyPageInfo");
 
  // 資料庫載入檢查
 
@@ -496,6 +598,8 @@ a.ecology-card:focus-visible{
 
  let keyword = "";
 
+ let currentPage = 1;
+
  // 建立分類按鈕
 
  function createFilter(id,name){
@@ -513,6 +617,8 @@ a.ecology-card:focus-visible{
   button.addEventListener("click",function(){
 
    selectedCategory = id;
+
+   currentPage = 1;
 
    updateFilterState();
 
@@ -685,6 +791,8 @@ a.ecology-card:focus-visible{
 
   selectedCategory = "all";
 
+  currentPage = 1;
+
   searchInput.value = "";
 
   clearButton.hidden = true;
@@ -731,19 +839,308 @@ a.ecology-card:focus-visible{
 
  }
 
- // 根據搜尋文字及分類顯示資料
+ // 切換頁碼
+
+ function changePage(page){
+
+  const total = system.searchSpecies(
+   keyword,
+   selectedCategory
+  ).length;
+
+  const totalPages = Math.max(
+   1,
+   Math.ceil(total / PAGE_SIZE)
+  );
+
+  if(page < 1 || page > totalPages){
+
+   return;
+
+  }
+
+  if(page === currentPage){
+
+   return;
+
+  }
+
+  currentPage = page;
+
+  renderSpecies();
+
+  // 回到卡片區上方
+
+  count.focus({preventScroll:true});
+
+  const reduceMotion = window.matchMedia(
+   "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  count.scrollIntoView({
+
+   behavior:reduceMotion ? "auto" : "smooth",
+
+   block:"start"
+
+  });
+
+ }
+
+ // 建立頁碼按鈕
+
+ function createPageButton(
+  label,
+  targetPage,
+  disabled,
+  active,
+  isNumber
+ ){
+
+  const button = document.createElement("button");
+
+  button.type = "button";
+
+  button.className = "ecology-page-button";
+
+  button.textContent = label;
+
+  button.disabled = disabled;
+
+  if(isNumber){
+
+   button.setAttribute(
+    "aria-label",
+    "第 " + targetPage + " 頁"
+   );
+
+  }
+
+  if(active){
+
+   button.classList.add("active");
+
+   button.setAttribute(
+    "aria-current",
+    "page"
+   );
+
+  }
+
+  button.addEventListener("click",function(){
+
+   changePage(targetPage);
+
+  });
+
+  return button;
+
+ }
+
+ // 計算需要顯示的頁碼
+ // 頁數較多時保留首頁、末頁及目前頁碼附近
+
+ function getPageNumbers(totalPages){
+
+  if(totalPages <= 7){
+
+   return Array.from(
+    {length:totalPages},
+    function(_,index){
+
+     return index + 1;
+
+    }
+   );
+
+  }
+
+  const numbers = new Set([
+   1,
+   totalPages
+  ]);
+
+  let start = Math.max(2,currentPage - 1);
+
+  let end = Math.min(
+   totalPages - 1,
+   currentPage + 1
+  );
+
+  if(currentPage <= 3){
+
+   start = 2;
+
+   end = 5;
+
+  }
+
+  if(currentPage >= totalPages - 2){
+
+   start = totalPages - 4;
+
+   end = totalPages - 1;
+
+  }
+
+  for(let page = start;page <= end;page++){
+
+   numbers.add(page);
+
+  }
+
+  const sorted = Array.from(numbers).sort(
+   function(a,b){
+
+    return a - b;
+
+   }
+  );
+
+  const result = [];
+
+  sorted.forEach(function(page,index){
+
+   if(index > 0){
+
+    const previous = sorted[index - 1];
+
+    if(page - previous === 2){
+
+     result.push(previous + 1);
+
+    }else if(page - previous > 2){
+
+     result.push("...");
+
+    }
+
+   }
+
+   result.push(page);
+
+  });
+
+  return result;
+
+ }
+
+ // 建立分頁區域
+
+ function renderPagination(totalPages){
+
+  pagination.replaceChildren();
+
+  pagination.hidden = totalPages <= 1;
+
+  pageInfo.hidden = totalPages <= 1;
+
+  if(totalPages <= 1){
+
+   pageInfo.textContent = "";
+
+   return;
+
+  }
+
+  pagination.append(
+
+   createPageButton(
+    "‹ 上一頁",
+    currentPage - 1,
+    currentPage === 1,
+    false,
+    false
+   )
+
+  );
+
+  getPageNumbers(totalPages).forEach(function(page){
+
+   if(page === "..."){
+
+    const ellipsis = document.createElement("span");
+
+    ellipsis.className = "ecology-page-ellipsis";
+
+    ellipsis.textContent = "…";
+
+    ellipsis.setAttribute("aria-hidden","true");
+
+    pagination.append(ellipsis);
+
+   }else{
+
+    pagination.append(
+
+     createPageButton(
+      String(page),
+      page,
+      false,
+      page === currentPage,
+      true
+     )
+
+    );
+
+   }
+
+  });
+
+  pagination.append(
+
+   createPageButton(
+    "下一頁 ›",
+    currentPage + 1,
+    currentPage === totalPages,
+    false,
+    false
+   )
+
+  );
+
+  pageInfo.textContent =
+   "第 " + currentPage +
+   " 頁，共 " + totalPages + " 頁";
+
+ }
+
+ // 根據搜尋、分類及頁碼顯示資料
 
  function renderSpecies(){
 
   content.replaceChildren();
 
-  const visibleSpecies =
+  const matchedSpecies =
    system.searchSpecies(keyword,selectedCategory);
 
-  count.textContent =
-   "共 " + visibleSpecies.length + " 筆生態資料";
+  // 依照資料庫分類順序排列
 
-  if(visibleSpecies.length === 0){
+  const visibleSpecies = [];
+
+  categories.forEach(function(category){
+
+   matchedSpecies.forEach(function(item){
+
+    if(item.group === category.id){
+
+     visibleSpecies.push(item);
+
+    }
+
+   });
+
+  });
+
+  const total = visibleSpecies.length;
+
+  if(total === 0){
+
+   currentPage = 1;
+
+   count.textContent = "共 0 筆生態資料";
+
+   renderPagination(0);
 
    renderEmpty();
 
@@ -751,9 +1148,37 @@ a.ecology-card:focus-visible{
 
   }
 
+  const totalPages = Math.ceil(
+   total / PAGE_SIZE
+  );
+
+  currentPage = Math.max(
+   1,
+   Math.min(currentPage,totalPages)
+  );
+
+  const startIndex =
+   (currentPage - 1) * PAGE_SIZE;
+
+  const endIndex = Math.min(
+   startIndex + PAGE_SIZE,
+   total
+  );
+
+  const pageSpecies = visibleSpecies.slice(
+   startIndex,
+   endIndex
+  );
+
+  count.textContent =
+   "共 " + total +
+   " 筆生態資料，顯示第 " +
+   (startIndex + 1) + "–" +
+   endIndex + " 筆";
+
   categories.forEach(function(category){
 
-   const items = visibleSpecies.filter(function(item){
+   const items = pageSpecies.filter(function(item){
 
     return item.group === category.id;
 
@@ -789,6 +1214,8 @@ a.ecology-card:focus-visible{
 
   });
 
+  renderPagination(totalPages);
+
  }
 
  // 更新即時搜尋
@@ -796,6 +1223,8 @@ a.ecology-card:focus-visible{
  function updateSearch(){
 
   keyword = searchInput.value.trim();
+
+  currentPage = 1;
 
   clearButton.hidden =
    searchInput.value.length === 0;
