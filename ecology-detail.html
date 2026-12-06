@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>生態詳細介紹｜看山小</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f6f2;
+      color: #294b3a;
+      font-family: Arial, "Microsoft JhengHei", sans-serif;
+      line-height: 1.8;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .ecology-detail-main {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+    }
+
+    /* 麵包屑導覽 */
+
+    .ecology-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 14px;
+      color: #647568;
+      margin-bottom: 24px;
+    }
+
+    .ecology-breadcrumb a {
+      color: #416b52;
+      text-decoration: none;
+    }
+
+    .ecology-breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    /* 物種標題 */
+
+    .species-heading {
+      text-align: center;
+      padding: 12px 0 32px;
+    }
+
+    .species-category {
+      color: #416b52;
+      font-size: 14px;
+      letter-spacing: 2px;
+      margin: 0 0 8px;
+    }
+
+    .species-heading h1 {
+      font-size: 36px;
+      margin: 0 0 8px;
+    }
+
+    .scientific-name {
+      font-size: 18px;
+      font-style: italic;
+      color: #647568;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    /* 主題照片 */
+
+    .species-cover {
+      margin: 0 0 28px;
+    }
+
+    .species-cover img {
+      display: block;
+      width: 100%;
+      max-height: 480px;
+      object-fit: contain;
+      background: #e1e8df;
+      border-radius: 12px;
+    }
+
+    .photo-placeholder {
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #e1e8df;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      color: #647568;
+    }
+
+    .photo-placeholder strong {
+      color: #416b52;
+      font-size: 18px;
+    }
+
+    .photo-credit {
+      font-size: 13px;
+      color: #647568;
+      text-align: right;
+      margin-top: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .photo-credit a {
+      color: #416b52;
+    }
+
+    /* 基本資料 */
+
+    .species-info {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 26px;
+      margin-bottom: 28px;
+      box-shadow: 0 3px 12px rgba(41, 75, 58, 0.06);
+    }
+
+    .species-info h2 {
+      font-size: 24px;
+      margin: 0 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e1e8df;
+    }
+
+    .species-info table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .species-info th,
+    .species-info td {
+      padding: 12px 8px;
+      border-bottom: 1px solid #e1e8df;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    .species-info th {
+      width: 30%;
+      color: #416b52;
+      font-weight: 600;
+    }
+
+    .species-info tr:last-child th,
+    .species-info tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* 收合式介紹區塊 */
+
+    .species-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .species-section {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(41, 75, 58, 0.06);
+      overflow: hidden;
+    }
+
+    .species-section summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 24px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #294b3a;
+      list-style: none;
+    }
+
+    .species-section summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .species-section summary::after {
+      content: "⌄";
+      font-size: 22px;
+      color: #416b52;
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+
+    .species-section[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .species-section[open] summary {
+      background: #eaf0e7;
+    }
+
+    .species-section summary:focus-visible {
+      outline: 2px solid #416b52;
+      outline-offset: -3px;
+    }
+
+    .section-content {
+      padding: 20px 24px;
+      color: #35483c;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .section-content a {
+      color: #416b52;
+      text-decoration: underline;
+    }
+
+    .reference-list {
+      margin: 0;
+      padding-left: 24px;
+    }
+
+    .reference-list li {
+      margin-bottom: 12px;
+    }
+
+    /* 安全提醒 */
+
+    .ecology-reminder {
+      background: #e1e8df;
+      border-left: 4px solid #416b52;
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 32px;
+    }
+
+    .ecology-reminder h2 {
+      font-size: 20px;
+      margin: 0 0 8px;
+    }
+
+    .ecology-reminder p {
+      margin: 0;
+    }
+
+    /* 籌備中及錯誤提示 */
+
+    .detail-message {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 40px 24px;
+      text-align: center;
+      margin-bottom: 28px;
+      box-shadow: 0 3px 12px rgba(41, 75, 58, 0.06);
+    }
+
+    .detail-message h1 {
+      font-size: 28px;
+      margin: 0 0 12px;
+    }
+
+    .detail-message p {
+      margin: 0;
+      color: #647568;
+    }
+
+    /* 返回按鈕 */
+
+    .detail-actions {
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    .back-ecology {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 8px;
+      background: #294b3a;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-ecology:hover {
+      background: #416b52;
+    }
+
+    /* 頁尾 */
+
+    .ecology-detail-footer {
+      background: #294b3a;
+      color: #ffffff;
+      padding: 20px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    /* 手機版 */
+
+    @media (max-width: 600px) {
+
+      .ecology-detail-main {
+        padding: 16px 16px 36px;
+      }
+
+      .species-heading h1 {
+        font-size: 30px;
+      }
+
+      .scientific-name {
+        font-size: 16px;
+      }
+
+      .species-cover img {
+        max-height: 280px;
+      }
+
+      .photo-placeholder {
+        min-height: 180px;
+      }
+
+      .species-info {
+        padding: 18px;
+      }
+
+      .species-info h2 {
+        font-size: 22px;
+      }
+
+      .species-info th {
+        width: 36%;
+      }
+
+      .species-info th,
+      .species-info td {
+        padding: 10px 4px;
+        font-size: 14px;
+      }
+
+      .species-section summary {
+        padding: 16px 18px;
+        font-size: 16px;
+      }
+
+      .section-content {
+        padding: 18px;
+        font-size: 15px;
+      }
+
+      .ecology-reminder {
+        padding: 18px;
+      }
+
+      .back-ecology {
+        width: 100%;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .species-section summary::after {
+        transition: none;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- 全站共用導覽列 -->
+
+  <div id="site-header"></div>
+  <script src="header.js"></script>
+
+  <main class="ecology-detail-main">
+
+    <!-- 麵包屑導覽 -->
+
+    <nav class="ecology-breadcrumb" aria-label="頁面位置">
+
+      <a href="index.html">首頁</a>
+
+      <span aria-hidden="true">/</span>
+
+      <a href="ecology.html">山林生態</a>
+
+      <span id="breadcrumbCategory" hidden></span>
+
+      <span id="breadcrumbSpecies" hidden></span>
+
+    </nav>
+
+    <!-- 尚未完成或錯誤提示 -->
+
+    <section id="detailMessage" class="detail-message">
+
+      <h1 id="messageTitle">生態詳細介紹</h1>
+
+      <p id="messageText">
+        共用生態詳細頁面建置中，敬請期待。
+      </p>
+
+    </section>
+
+    <!-- 正式物種內容 -->
+
+    <article id="speciesContent" hidden>
+
+      <!-- 物種標題 -->
+
+      <header class="species-heading">
+
+        <p id="speciesCategory"
+           class="species-category"></p>
+
+        <h1 id="speciesName"></h1>
+
+        <p id="scientificName"
+           class="scientific-name"></p>
+
+      </header>
+
+      <!-- 主題照片 -->
+
+      <figure class="species-cover">
+
+        <img id="speciesImage"
+             alt=""
+             hidden>
+
+        <div id="photoPlaceholder"
+             class="photo-placeholder">
+
+          <strong>物種主題照片</strong>
+
+          <span>照片尚未開放顯示</span>
+
+        </div>
+
+        <figcaption id="photoCredit"
+                    class="photo-credit"
+                    hidden></figcaption>
+
+      </figure>
+
+      <!-- 基本資料 -->
+
+      <section id="basicInfoArea"
+               class="species-info">
+
+        <h2>基本資料</h2>
+
+        <table aria-label="物種基本資料">
+
+          <tbody id="basicInfoBody"></tbody>
+
+        </table>
+
+      </section>
+
+      <!-- 動態生態介紹區塊 -->
+
+      <div id="speciesSections"
+           class="species-sections"></div>
+
+      <!-- 生態安全提醒 -->
+
+      <section class="ecology-reminder">
+
+        <h2 id="reminderTitle">
+          尊重山林，保持適當距離
+        </h2>
+
+        <p id="reminderText">
+          不餵食、不追逐、不干擾野生動物，
+          不任意觸摸、採摘或食用不熟悉的植物。
+        </p>
+
+      </section>
+
+    </article>
+
+    <!-- 返回總覽 -->
+
+    <div class="detail-actions">
+
+      <a href="ecology.html"
+         class="back-ecology">
+
+        返回山林生態總覽
+
+      </a>
+
+    </div>
+
+  </main>
+
+  <!-- 頁尾 -->
+
+  <footer class="ecology-detail-footer">
+
+    © 2026 看山小登山團隊
+
+  </footer>
+
+</body>
+</html>
