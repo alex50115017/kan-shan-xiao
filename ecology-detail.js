@@ -436,11 +436,7 @@
 
     hideSpeciesPhoto();
 
-    if (
-      species.photoApproved === true &&
-      creditComplete &&
-      validImage
-    ) {
+    if (validImage) {
 
       photoCredit.replaceChildren();
 
