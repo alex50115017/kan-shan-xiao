@@ -6,6 +6,7 @@
   // 看山小｜生態資料庫獨立擴充測試 V1.0
   // 不修改正式 ecology.js
   // ==========================================
+  
 
   const original = window.KanShanXiaoEcology;
 
@@ -103,6 +104,38 @@
 
   );
 
+// ==========================================
+// 大量資料分頁測試
+// 自動產生100筆虛擬生態資料
+// ==========================================
+
+const testGroups = [
+  "mammals",
+  "birds",
+  "plants",
+  "insects",
+  "amphibians"
+];
+
+for (let i = 1; i <= 100; i++) {
+
+  const number = String(i).padStart(3, "0");
+
+  const group =
+    testGroups[(i - 1) % testGroups.length];
+
+  species.push(
+
+    createTestSpecies(
+      "bulk-test-" + number,
+      "【大量測試】物種" + number,
+      group
+    )
+
+  );
+
+}
+
   // 共用資料讀取功能
 
   function getCategories() {
@@ -174,7 +207,7 @@
     "生態擴充測試環境已載入",
     {
       originalSpecies: original.getAllSpecies().length,
-      testSpecies: 5,
+     testSpecies: 105,
       totalSpecies: species.length,
       totalCategories: categories.length
     }
