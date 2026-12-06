@@ -44,6 +44,70 @@ body{
  box-sizing:border-box;
 }
 
+/* 關鍵字搜尋 */
+
+.ecology-search{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ max-width:620px;
+ margin:0 auto 24px;
+ padding:10px 16px;
+ background:white;
+ border:1px solid #c7d4c9;
+ border-radius:30px;
+ box-sizing:border-box;
+}
+
+.ecology-search:focus-within{
+ border-color:#416b52;
+ box-shadow:0 0 0 3px #416b521a;
+}
+
+.ecology-search-icon{
+ width:20px;
+ height:20px;
+ flex-shrink:0;
+ color:#416b52;
+}
+
+.ecology-search input{
+ flex:1;
+ min-width:0;
+ width:100%;
+ border:none;
+ outline:none;
+ background:transparent;
+ color:#294b3a;
+ font-family:inherit;
+ font-size:16px;
+ line-height:1.8;
+}
+
+.ecology-search input::placeholder{
+ color:#647568;
+}
+
+.ecology-clear{
+ border:none;
+ background:#e1e8df;
+ color:#294b3a;
+ border-radius:50%;
+ width:30px;
+ height:30px;
+ font-size:20px;
+ line-height:1;
+ flex-shrink:0;
+}
+
+.ecology-clear:hover{
+ background:#c7d4c9;
+}
+
+.ecology-clear[hidden]{
+ display:none;
+}
+
 /* 分類篩選 */
 
 .ecology-filters{
@@ -76,7 +140,9 @@ body{
  border-color:#294b3a;
 }
 
-.ecology-filter:focus-visible{
+.ecology-filter:focus-visible,
+.ecology-clear:focus-visible,
+.ecology-reset:focus-visible{
  outline:3px solid #416b52;
  outline-offset:3px;
 }
@@ -165,6 +231,8 @@ a.ecology-card:focus-visible{
  overflow-wrap:anywhere;
 }
 
+/* 查無搜尋結果 */
+
 .ecology-empty{
  background:white;
  border-radius:12px;
@@ -172,6 +240,30 @@ a.ecology-card:focus-visible{
  text-align:center;
  color:#647568;
  margin:0 0 36px;
+}
+
+.ecology-empty h3{
+ color:#294b3a;
+ margin:0 0 10px;
+ font-size:20px;
+}
+
+.ecology-empty p{
+ margin:0 0 20px;
+}
+
+.ecology-reset{
+ border:none;
+ background:#294b3a;
+ color:white;
+ border-radius:8px;
+ padding:10px 20px;
+ font-family:inherit;
+ font-size:14px;
+}
+
+.ecology-reset:hover{
+ background:#416b52;
 }
 
 /* 生態安全提醒 */
@@ -237,6 +329,11 @@ a.ecology-card:focus-visible{
   font-size:14px;
  }
 
+ .ecology-search{
+  padding:8px 12px;
+  gap:8px;
+ }
+
 }
 
 </style>
@@ -260,6 +357,40 @@ a.ecology-card:focus-visible{
 </section>
 
 <main class="ecology-main">
+
+ <!-- 關鍵字搜尋欄 -->
+
+ <div class="ecology-search" role="search">
+
+  <svg
+   class="ecology-search-icon"
+   viewBox="0 0 24 24"
+   fill="none"
+   stroke="currentColor"
+   stroke-width="2"
+   aria-hidden="true">
+
+   <circle cx="10.5" cy="10.5" r="6.5"></circle>
+   <path d="M16 16L21 21"></path>
+
+  </svg>
+
+  <input
+   type="text"
+   id="ecologySearch"
+   placeholder="搜尋動物、植物名稱或學名..."
+   aria-label="搜尋生態資料"
+   autocomplete="off"
+   maxlength="100">
+
+  <button
+   type="button"
+   class="ecology-clear"
+   id="ecologyClear"
+   aria-label="清除搜尋文字"
+   hidden>×</button>
+
+ </div>
 
  <!-- 分類篩選按鈕 -->
 
@@ -332,11 +463,19 @@ a.ecology-card:focus-visible{
  const count =
   document.getElementById("ecologyCount");
 
+ const searchInput =
+  document.getElementById("ecologySearch");
+
+ const clearButton =
+  document.getElementById("ecologyClear");
+
  // 資料庫載入檢查
 
  if(!system){
 
   count.textContent = "生態資料暫時無法載入";
+
+  searchInput.disabled = true;
 
   const error = document.createElement("div");
 
@@ -353,13 +492,13 @@ a.ecology-card:focus-visible{
 
  const categories = system.getCategories();
 
- const allSpecies = system.getAllSpecies();
-
  let selectedCategory = "all";
+
+ let keyword = "";
 
  // 建立分類按鈕
 
- function createFilter(id,name,total){
+ function createFilter(id,name){
 
   const button = document.createElement("button");
 
@@ -369,18 +508,7 @@ a.ecology-card:focus-visible{
 
   button.dataset.category = id;
 
-  button.textContent = name + " (" + total + ")";
-
-  button.setAttribute(
-   "aria-pressed",
-   String(selectedCategory === id)
-  );
-
-  if(selectedCategory === id){
-
-   button.classList.add("active");
-
-  }
+  button.dataset.name = name;
 
   button.addEventListener("click",function(){
 
@@ -403,41 +531,47 @@ a.ecology-card:focus-visible{
   filters.replaceChildren();
 
   filters.append(
-   createFilter(
-    "all",
-    "全部",
-    allSpecies.length
-   )
+   createFilter("all","全部")
   );
 
   categories.forEach(function(category){
 
-   const total = allSpecies.filter(function(item){
-
-    return item.group === category.id;
-
-   }).length;
-
    filters.append(
     createFilter(
      category.id,
-     category.name,
-     total
+     category.name
     )
    );
 
   });
 
+  updateFilterState();
+
  }
 
- // 更新分類按鈕狀態
+ // 更新分類按鈕狀態及搜尋數量
 
  function updateFilterState(){
 
+  const matchedSpecies =
+   system.searchSpecies(keyword,"all");
+
   filters.querySelectorAll("button").forEach(function(button){
 
-   const active =
-    button.dataset.category === selectedCategory;
+   const id = button.dataset.category;
+
+   const active = id === selectedCategory;
+
+   const total = id === "all"
+    ? matchedSpecies.length
+    : matchedSpecies.filter(function(item){
+
+       return item.group === id;
+
+      }).length;
+
+   button.textContent =
+    button.dataset.name + " (" + total + ")";
 
    button.classList.toggle("active",active);
 
@@ -543,27 +677,75 @@ a.ecology-card:focus-visible{
 
  }
 
- // 根據選取分類顯示生態資料
+ // 清除所有搜尋條件
+
+ function resetSearch(){
+
+  keyword = "";
+
+  selectedCategory = "all";
+
+  searchInput.value = "";
+
+  clearButton.hidden = true;
+
+  updateFilterState();
+
+  renderSpecies();
+
+  searchInput.focus();
+
+ }
+
+ // 查無資料提示
+
+ function renderEmpty(){
+
+  const empty = document.createElement("div");
+
+  empty.className = "ecology-empty";
+
+  const title = document.createElement("h3");
+
+  title.textContent =
+   "找不到符合條件的生態資料";
+
+  const description = document.createElement("p");
+
+  description.textContent =
+   "請嘗試其他關鍵字或切換分類。";
+
+  const reset = document.createElement("button");
+
+  reset.type = "button";
+
+  reset.className = "ecology-reset";
+
+  reset.textContent = "清除所有搜尋條件";
+
+  reset.addEventListener("click",resetSearch);
+
+  empty.append(title,description,reset);
+
+  content.append(empty);
+
+ }
+
+ // 根據搜尋文字及分類顯示資料
 
  function renderSpecies(){
 
   content.replaceChildren();
 
   const visibleSpecies =
-   system.getSpeciesByCategory(selectedCategory);
+   system.searchSpecies(keyword,selectedCategory);
 
   count.textContent =
    "共 " + visibleSpecies.length + " 筆生態資料";
 
   if(visibleSpecies.length === 0){
 
-   const empty = document.createElement("div");
-
-   empty.className = "ecology-empty";
-
-   empty.textContent = "此分類目前尚無生態資料。";
-
-   content.append(empty);
+   renderEmpty();
 
    return;
 
@@ -608,6 +790,52 @@ a.ecology-card:focus-visible{
   });
 
  }
+
+ // 更新即時搜尋
+
+ function updateSearch(){
+
+  keyword = searchInput.value.trim();
+
+  clearButton.hidden =
+   searchInput.value.length === 0;
+
+  updateFilterState();
+
+  renderSpecies();
+
+ }
+
+ // 即時搜尋事件
+
+ searchInput.addEventListener("input",function(event){
+
+  if(!event.isComposing){
+
+   updateSearch();
+
+  }
+
+ });
+
+ // 支援中文輸入法
+
+ searchInput.addEventListener(
+  "compositionend",
+  updateSearch
+ );
+
+ // 清除搜尋文字，保留目前分類
+
+ clearButton.addEventListener("click",function(){
+
+  searchInput.value = "";
+
+  updateSearch();
+
+  searchInput.focus();
+
+ });
 
  // 初始化頁面
 
