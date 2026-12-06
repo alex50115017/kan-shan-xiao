@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -32,63 +33,167 @@ a.ecology-card:focus-visible{outline:3px solid #416b52;outline-offset:3px}
 </style>
 </head>
 <body>
+
 <div id="site-header"></div>
 <script src="header.js"></script>
+
 <section class="ecology-hero">
-<p class="english">TAIWAN WILDLIFE</p>
+<p class="english">TAIWAN FOREST ECOLOGY</p>
 <h1>山林生態</h1>
 <p>走進山林，認識與我們共享山林的生命。</p>
+<p>探索台灣野生動物與山林植物，建立正確的生態知識及登山安全觀念。</p>
 </section>
+
 <main class="ecology-main">
-<section class="ecology-section"><h2>哺乳類</h2><div class="ecology-grid" id="mammals"></div></section>
-<section class="ecology-section"><h2>鳥類</h2><div class="ecology-grid" id="birds"></div></section>
-<section class="ecology-note"><h2>尊重山林，保持適當距離</h2><p>不餵食、不追逐、不干擾，讓野生動物保有自然的生活空間。</p></section>
+
+<section class="ecology-section">
+<h2>哺乳類</h2>
+<div class="ecology-grid" id="mammals"></div>
+</section>
+
+<section class="ecology-section">
+<h2>鳥類</h2>
+<div class="ecology-grid" id="birds"></div>
+</section>
+
+<section class="ecology-section">
+<h2>危險植物</h2>
+<div class="ecology-grid" id="plants"></div>
+</section>
+
+<section class="ecology-note">
+<h2>尊重山林，保持適當距離</h2>
+<p>不餵食、不追逐、不干擾，讓野生動物保有自然的生活空間。</p>
+</section>
+
+<section class="ecology-note">
+<h2>認識植物，安全探索山林</h2>
+<p>不任意觸摸、採摘或食用不熟悉的植物，留意山徑旁的尖刺、刺毛及有毒植物。</p>
+<p>尊重每一種植物的生態價值，在保護自己的同時，也保護山林環境。</p>
+</section>
+
 </main>
-<footer class="ecology-footer">© 2026 看山小登山團隊</footer>
+
+<footer class="ecology-footer">
+© 2026 看山小登山團隊
+</footer>
+
 <script>
-const animals = [
- {name:"台灣水鹿",group:"mammals",url:"sambar.html",image:"",credit:"",ready:false},
- {name:"台灣山羌",group:"mammals",url:"muntjac.html",image:"",credit:"",ready:false},
- {name:"台灣黑熊",group:"mammals",url:"blackbear.html",image:"",credit:"",ready:false},
- {name:"台灣獼猴",group:"mammals",url:"macaque.html",image:"",credit:"",ready:false},
- {name:"台灣長鬃山羊",group:"mammals",url:"serow.html",image:"",credit:"",ready:false},
- {name:"黃喉貂",group:"mammals",url:"marten.html",image:"",credit:"",ready:false},
- {name:"台灣野山豬",group:"mammals",url:"wildboar.html",image:"",credit:"",ready:false},
- {name:"帝雉",group:"birds",url:"mikado.html",image:"",credit:"",ready:false},
- {name:"藍腹鷴",group:"birds",url:"swinhoe.html",image:"",credit:"",ready:false}
+
+const species = [
+
+ // 哺乳類
+
+ {name:"台灣水鹿",group:"mammals",url:"sambar.html",image:"ecology-sambar.jpg",credit:"",photoApproved:false,ready:false},
+
+ {name:"台灣山羌",group:"mammals",url:"muntjac.html",image:"ecology-muntjac.jpg",credit:"",photoApproved:false,ready:false},
+
+ {name:"台灣黑熊",group:"mammals",url:"blackbear.html",image:"ecology-blackbear.jpg",credit:"",photoApproved:false,ready:false},
+
+ {name:"台灣獼猴",group:"mammals",url:"macaque.html",image:"ecology-macaque.jpg",credit:"",photoApproved:false,ready:false},
+
+ {name:"台灣長鬃山羊",group:"mammals",url:"serow.html",image:"ecology-serow.jpg",credit:"",photoApproved:false,ready:false},
+
+ {name:"黃喉貂",group:"mammals",url:"marten.html",image:"ecology-marten.jpg",credit:"",photoApproved:false,ready:false},
+
+ {name:"台灣野山豬",group:"mammals",url:"wildboar.html",image:"ecology-wildboar.jpg",credit:"",photoApproved:false,ready:false},
+
+ {name:"台灣黃鼠狼",group:"mammals",url:"weasel.html",image:"ecology-weasel.jpg",credit:"",photoApproved:false,ready:false},
+
+ // 鳥類
+
+ {name:"帝雉",group:"birds",url:"mikado.html",image:"ecology-mikado.jpg",credit:"",photoApproved:false,ready:false},
+
+ {name:"藍腹鷴",group:"birds",url:"swinhoe.html",image:"ecology-swinhoe.jpg",credit:"",photoApproved:false,ready:false},
+
+ // 危險植物
+
+ {name:"咬人貓",group:"plants",url:"nettle.html",image:"ecology-nettle.jpg",credit:"",photoApproved:false,ready:false},
+
+ {name:"咬人狗",group:"plants",url:"stinging-tree.html",image:"ecology-stinging-tree.jpg",credit:"",photoApproved:false,ready:false},
+
+ {name:"黃藤",group:"plants",url:"rattan.html",image:"ecology-rattan.jpg",credit:"",photoApproved:false,ready:false},
+
+ {name:"蠍子草",group:"plants",url:"giant-nettle.html",image:"ecology-giant-nettle.jpg",credit:"",photoApproved:false,ready:false},
+
+ {name:"懸鉤子類",group:"plants",url:"bramble.html",image:"ecology-bramble.jpg",credit:"",photoApproved:false,ready:false},
+
+ {name:"姑婆芋",group:"plants",url:"alocasia.html",image:"ecology-alocasia.jpg",credit:"",photoApproved:false,ready:false}
+
 ];
-animals.forEach(animal=>{
- const card=document.createElement(animal.ready?"a":"article");
+
+species.forEach(item=>{
+
+ const card=document.createElement(item.ready?"a":"article");
+
  card.className="ecology-card";
- if(animal.ready) card.href=animal.url;
+
+ if(item.ready){
+  card.href=item.url;
+ }
+
  const photo=document.createElement("div");
+
  photo.className="ecology-photo";
+
  photo.textContent="照片籌備中";
- if(animal.image){
+
+ if(item.image && item.photoApproved){
+
   const img=document.createElement("img");
-  img.alt=animal.name;
+
+  img.alt=item.name;
+
   img.loading="lazy";
-  img.addEventListener("error",()=>{photo.textContent="照片籌備中";});
+
+  img.addEventListener("error",()=>{
+   photo.textContent="照片籌備中";
+  });
+
   photo.replaceChildren(img);
-  img.src=animal.image;
+
+  img.src=item.image;
+
  }
+
  const body=document.createElement("div");
+
  body.className="ecology-card-body";
+
  const title=document.createElement("h3");
- title.textContent=animal.name;
+
+ title.textContent=item.name;
+
  const status=document.createElement("span");
+
  status.className="ecology-status";
- status.textContent=animal.ready?"認識"+animal.name+" →":"籌備中";
+
+ status.textContent=item.ready?"認識"+item.name+" →":"籌備中";
+
  body.append(title,status);
- if(animal.image && animal.credit){
+
+ if(item.image && item.photoApproved && item.credit){
+
   const credit=document.createElement("p");
+
   credit.className="ecology-credit";
-  credit.textContent=animal.credit;
+
+  credit.textContent=item.credit;
+
   body.append(credit);
+
  }
+
  card.append(photo,body);
- document.getElementById(animal.group).append(card);
+
+ const group=document.getElementById(item.group);
+
+ if(group){
+  group.append(card);
+ }
+
 });
+
 </script>
 </body>
 </html>
