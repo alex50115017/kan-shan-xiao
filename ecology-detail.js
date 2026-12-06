@@ -487,7 +487,7 @@
         function () {
 
           speciesImage.hidden = false;
-          photoCredit.hidden = false;
+          photoCredit.hidden = !creditComplete;
           photoPlaceholder.hidden = true;
 
         },
