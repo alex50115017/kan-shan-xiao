@@ -712,9 +712,9 @@ a.ecology-card:focus-visible{
 
   photo.textContent = "照片籌備中";
 
-  // 僅顯示已確認授權的照片
+  // 報告展示版本：暫時解除照片授權顯示限制
 
-  if(item.image && item.photoApproved){
+if(item.image){
 
    const img = document.createElement("img");
 
