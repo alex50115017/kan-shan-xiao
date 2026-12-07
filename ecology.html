@@ -742,15 +742,7 @@ if(item.image){
 
   title.textContent = item.name;
 
-  const status = document.createElement("span");
-
-  status.className = "ecology-status";
-
-  status.textContent = item.ready
-   ? "認識" + item.name + " →"
-   : "籌備中";
-
-  body.append(title,status);
+  body.append(title);
 
   // 顯示已確認的照片來源
 
