@@ -250,7 +250,7 @@
         <a href="index.html" aria-label="返回首頁">
           <img
             class="logo"
-            src="kanshanxiao-logo.png"
+            src="kanshanxiao-logo-animated.svg"
             alt="看山小登山團隊 Logo"
           >
         </a>
